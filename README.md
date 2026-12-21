@@ -1,34 +1,32 @@
-# Wild Rift Builds
+# Forja de Builds · Wild Rift
 
-Um site estático com builds de **League of Legends: Wild Rift**: a ordem de compra no tempo, a ficha do campeão, a
-efetividade em cenários de luta, as habilidades e as matchups, nos minutos-chave da partida.
+Um site estático sobre builds de **League of Legends: Wild Rift**: para cada campeão, a guia (que build fazer e quando
+ela muda), a bancada da build (o que ela dá a cada minuto e contra cada tipo de inimigo), a comparação de duas builds e
+uma Arena que roda lutas simuladas no próprio aparelho.
 
-**Patch dos dados:** veja `api/manifest.json` (campo `patch`) ou o topo do site.
+Site: https://bigmiranda.github.io/Wild_Rift_Build_Manager_Public/
+
+**Não é afiliado à Riot Games.** League of Legends: Wild Rift e os nomes dos campeões e itens são da Riot Games.
 
 ## De onde vêm os números
 
-Nada é calculado neste site. Tudo foi calculado num app local (o *Wild Rift Build Manager*), no PC do autor:
+Tudo vem de um app local (o *Wild Rift Build Manager*), no PC do autor, e é publicado aqui já pronto:
 
-- as builds de cada campeão saem da **Descoberta** (uma busca de builds que mede cada candidata em cenários de luta
-  simulados) e das **builds públicas** que o autor escolheu mostrar;
-- para cada build, o app calculou a linha do tempo de compras em três ritmos de ouro, e nos minutos-chave (10, 15 e o
-  último item) a Efetividade Básica (defensiva), a ofensiva e as habilidades;
-- o script `tools/publicar_site.py` do app gera esta pasta inteira: a página (`index.html`, `assets/`) e os dados
-  (`api/`, um JSON por tela).
+- **contado**: as builds de cada campeão saem das partidas de alto elo que o autor jogou ou acompanhou (contas dele e
+  contas autorizadas). Aqui só aparecem contagens: nenhuma partida, nome de jogador ou conta;
+- **calculado**: a linha do tempo de compras e os status a cada minuto, pelo ritmo padrão de ouro e experiência;
+- **simulado**: a Arena. As lutas rodam no seu navegador, com o mesmo motor do app (compilado para WebAssembly) e as
+  IAs que o app treinou.
 
 Um modelo é um modelo: os números servem para comparar builds entre si, não para prever uma partida.
 
-## Enviar uma build
+## Enviar uma guia
 
-No site, monte a sua em **Montar**, use **Copiar link** ou **Exportar arquivo**, e abra uma issue com o formulário
-**"Enviar uma build"**. As builds enviadas são revisadas à mão.
+No site, abra a guia de um campeão, use **Copiar para editar**, mude o que quiser e exporte em **Minhas**. Depois abra
+uma issue com o formulário **"Enviar uma guia"**. As guias enviadas são revisadas à mão.
 
 ## Como atualizar (para o autor)
 
-1. No app: rodar as campanhas do patch, marcar as pastas e guias públicas, exportar (`cd backend && ./mvnw -Pexport`).
-2. `python tools/publicar_site.py` (no repositório do app).
-3. Apagar tudo deste repositório **menos** `.git/`, `.github/`, `README.md` e `.nojekyll`, e copiar o conteúdo de
-   `site-publico/` para cá.
-4. `git add -A && git commit -m "Atualiza para o patch X" && git push`. O workflow `pages.yml` publica sozinho.
-
-O passo a passo completo está em `docs/rodada-11b.md` do app.
+No repositório do app, `python tools/publicar_caixa.py --repo <este repositório>` monta o site e troca o conteúdo
+daqui (menos `.git/` e `.nojekyll`). Depois, um commit e um push no `main`: o GitHub Pages publica a raiz do `main`.
+O passo a passo está em `docs/caixa-publicar.md` do app.
