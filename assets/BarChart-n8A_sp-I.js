@@ -1,1 +1,0 @@
-import{b9 as a,aj as i,ab as s,ac as t,ba as e}from"./App-BwM0JRxy.js";var x=a({chartName:"BarChart",GraphicalChild:i,defaultTooltipEventType:"axis",validateTooltipEventTypes:["axis","item"],axisComponents:[{axisType:"xAxis",AxisComp:s},{axisType:"yAxis",AxisComp:t}],formatAxisMap:e});export{x as B};

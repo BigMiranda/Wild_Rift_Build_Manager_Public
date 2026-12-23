@@ -1,0 +1,1 @@
+import{r as l}from"./index-DmCdRrSE.js";import{b as o}from"./App-DFs_j68q.js";let e=null,s=null;function c(){const[n,t]=l.useState(e??[]);return l.useEffect(()=>{if(e)return;let a=!0;return s=s??o.get("/api/estilos/planos").then(r=>(e=r??[],e)).catch(()=>(e=[],e)),s.then(r=>{a&&t(r)}),()=>{a=!1}},[]),n}const f=(n,t)=>t==="en"?n.nome_en??n.nome:n.nome;export{f as p,c as u};
