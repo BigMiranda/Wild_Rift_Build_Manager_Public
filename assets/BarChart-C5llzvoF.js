@@ -1,0 +1,1 @@
+import{cq as a,aa as i,a2 as s,a3 as t,cr as r}from"./App-BUBSqrqb.js";var x=a({chartName:"BarChart",GraphicalChild:i,defaultTooltipEventType:"axis",validateTooltipEventTypes:["axis","item"],axisComponents:[{axisType:"xAxis",AxisComp:s},{axisType:"yAxis",AxisComp:t}],formatAxisMap:r});export{x as B};
